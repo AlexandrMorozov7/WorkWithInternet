@@ -38,7 +38,6 @@ public class MainActivity extends AppCompatActivity {
                 celebrityName.add(matcher.group(1));
                 Log.i("namesCeleb ", matcher.group(1));
             }
-            Log.i("URL", result);
         } catch (ExecutionException e) {
             throw new RuntimeException(e);
         } catch (InterruptedException e) {
