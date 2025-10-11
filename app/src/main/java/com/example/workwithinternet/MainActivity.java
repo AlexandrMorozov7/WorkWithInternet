@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import com.example.workwithinternet.CelebrityRepo;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -20,5 +21,8 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        CelebrityRepo repo = new CelebrityRepo();
+        repo.new DownloadInfo().execute("https://theplace.ru/photos");
     }
 }
