@@ -29,12 +29,14 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        //Получаем имена знаменитостей
         CelebrityRepo.DownloadInfo task = new CelebrityRepo.DownloadInfo();
         try {
             String result = task.execute(url).get();
             Pattern pattern = Pattern.compile("class=\"model-card__body__title\">(.*?)</a>");
             Matcher matcher = pattern.matcher(result);
-            while(matcher.find() && count < 4){
+            while(matcher.find()){
                 celebrityName.add(matcher.group(1));
                 Log.i("namesCeleb ", matcher.group(1));
             }
@@ -43,7 +45,7 @@ public class MainActivity extends AppCompatActivity {
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
-        CelebrityRepo repo = new CelebrityRepo();
+
 
     }
 }
