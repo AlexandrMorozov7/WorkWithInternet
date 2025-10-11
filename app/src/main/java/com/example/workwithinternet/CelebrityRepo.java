@@ -15,15 +15,13 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class CelebrityRepo {
-    private String url = "https://theplace.ru/photos";
-    private int count = 0;
+    private static int count = 0;
 
-    public class DownloadInfo extends AsyncTask<String, Void, String>{
+    public static class DownloadInfo extends AsyncTask<String, Void, String>{
         @Override
         protected String doInBackground(String... strings) {
             URL url = null;
             StringBuilder result = new StringBuilder();
-            ArrayList<String> celebrityName = new ArrayList<>();
             HttpURLConnection urlConnection = null;
             try {
                 url = new URL(strings[0]); //Создали URL и присвоили строку с mailRu
@@ -36,13 +34,6 @@ public class CelebrityRepo {
                     result.append(line);
                     line = bufferedReader.readLine();
                 }
-
-                    Pattern pattern = Pattern.compile("class=\"model-card__body__title\">(.*?)</a>");
-                    Matcher matcher = pattern.matcher(result);
-                    while(matcher.find() && count < 4){
-                        celebrityName.add(matcher.group(1));
-                        Log.i("namesCeleb ", matcher.group(1));
-                    }
 
             } catch (MalformedURLException e) {
                 e.printStackTrace();
