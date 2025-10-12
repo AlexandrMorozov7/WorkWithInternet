@@ -35,31 +35,35 @@
         app:layout_constraintTop_toTopOf="@+id/guideline">
 
         <Button
-            android:id="@+id/buttonQuessSelebrity1"
+            android:id="@+id/buttonGuessCelebrity1"
             android:layout_width="match_parent"
             android:layout_height="70dp"
             android:layout_margin="20dp"
-            android:text="Button" />
+            android:text="Button"
+            android:onClick="onClickMakeGuess1"/>
 
         <Button
-            android:id="@+id/buttonQuessSelebrity2"
+            android:id="@+id/buttonGuessCelebrity2"
             android:layout_width="match_parent"
             android:layout_height="70dp"
             android:layout_margin="20dp"
-            android:text="Button" />
+            android:text="Button"
+            android:onClick="onClickMakeGuess2"/>
 
         <Button
-            android:id="@+id/buttonQuessSelebrity3"
+            android:id="@+id/buttonGuessCelebrity3"
             android:layout_width="match_parent"
             android:layout_height="70dp"
             android:layout_margin="20dp"
-            android:text="Button" />
+            android:text="Button"
+            android:onClick="onClickMakeGuess3"/>
 
         <Button
-            android:id="@+id/buttonQuessSelebrity4"
+            android:id="@+id/buttonGuessCelebrity4"
             android:layout_width="match_parent"
             android:layout_height="70dp"
             android:layout_margin="20dp"
-            android:text="Button" />
+            android:text="Button"
+            android:onClick="onClickMakeGuess4"/>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
