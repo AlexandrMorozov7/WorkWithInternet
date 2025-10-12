@@ -7,15 +7,39 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.lang.reflect.Array;
 import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.concurrent.ExecutionException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class CelebrityRepo {
     private static int count = 0;
+    static String url = "https://theplace.ru/photos";
+
+    public static ArrayList<String> getNames(){
+        DownloadInfo downloadInfo = new DownloadInfo();
+        ArrayList<String>  arrayOfNames = new ArrayList<>();
+        String result;
+        try {
+            result = downloadInfo.execute(url).get();
+        } catch (ExecutionException e) {
+            throw new RuntimeException(e);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        Pattern pattern = Pattern.compile("class=\"model-card__body__title\">(.*?)</a>");
+        Matcher matcher = pattern.matcher(result);
+        while(matcher.find()){
+            arrayOfNames.add(matcher.group(1));
+        }
+
+
+        return arrayOfNames;
+    }
 
     public static class DownloadInfo extends AsyncTask<String, Void, String>{
         @Override
