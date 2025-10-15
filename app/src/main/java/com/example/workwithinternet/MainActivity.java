@@ -10,6 +10,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -17,6 +18,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.bumptech.glide.Glide;
 import com.example.workwithinternet.CelebrityRepo;
 
 import java.io.IOException;
@@ -32,14 +35,17 @@ import java.util.concurrent.ExecutionException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+
 public class MainActivity extends AppCompatActivity {
-    String url = "https://theplace.ru/photos";
+    String url1 = "https://theplace.ru/photos";
     ArrayList<String> names = new ArrayList<>(); //В листе имена знаменитостей в строковом формате
     ArrayList<String> img = new ArrayList<>(); //В листе ссылки на картинки знаменитостей в строковом формате
     ArrayList<String> namesToButtons = new ArrayList<>();
     ArrayList<String> namesCopy;
     String correctName;
     int count = 0;
+    ArrayList<String> imgWithHttp = new ArrayList<>();
+    ImageView imageViewCelebrity;
     Button guessCelebrity1;
     Button guessCelebrity2;
     Button guessCelebrity3;
@@ -55,7 +61,7 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
+        imageViewCelebrity = findViewById(R.id.imageViewCelebrity);
         guessCelebrity1 = findViewById(R.id.buttonGuessCelebrity1);
         guessCelebrity2 = findViewById(R.id.buttonGuessCelebrity2);
         guessCelebrity3 = findViewById(R.id.buttonGuessCelebrity3);
@@ -73,6 +79,15 @@ public class MainActivity extends AppCompatActivity {
 
             img = getImgLink();
 //
+        for(int i = 0; i < img.size(); i++){
+            String url = img.get(i);
+            if (url.startsWith("/")) {
+                url = "https://theplace.ru" + url;
+                imgWithHttp.add(url);
+            }
+
+        }
+
 
         Collections.shuffle(namesCopy);
 
@@ -81,47 +96,14 @@ public class MainActivity extends AppCompatActivity {
         guessCelebrity2.setText(namesToButtons.get(1));
         guessCelebrity3.setText(namesToButtons.get(2));
         guessCelebrity4.setText(namesToButtons.get(3));
-
-
-
-    }
-
-
-        public void updateImageCelebrity(){
-        DownloadImageTask task = new DownloadImageTask();
-        Bitmap bitmap = null;
-        task.execute(url);
-        
-        }
-
-
-
-    //Метод для получения картинки по ссылке
-    private static class DownloadImageTask extends AsyncTask<String, Void, Bitmap> {
-        @Override
-        protected Bitmap doInBackground(String... strings) {
-            URL url = null;
-            HttpURLConnection urlConnection = null;
-            StringBuilder result = new StringBuilder();
-            try {
-                url = new URL(strings[0]);
-                try {
-                    urlConnection = (HttpURLConnection) url.openConnection();
-                    InputStream inputStream = urlConnection.getInputStream();
-                    Bitmap bitmap = BitmapFactory.decodeStream(inputStream);
-                    return bitmap;
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
-            } catch (MalformedURLException e) {
-                throw new RuntimeException(e);
-            } finally {
-                if(urlConnection != null){
-                    urlConnection.disconnect();
-                }
-            }
+        if(count == 0) {
+            Glide.with(this).load(imgWithHttp.get(count)).into(imageViewCelebrity);
         }
     }
+
+
+
+
 
 
 
@@ -134,7 +116,7 @@ public class MainActivity extends AppCompatActivity {
         Collections.shuffle(incorrectNames);
         ArrayList<String> resultNames = new ArrayList<>();
         resultNames.add(correctName);
-        for(int i = 0; i < 3; i ++){
+        for(int i = 0; i < 3 && i < incorrectNames.size(); i ++){
             resultNames.add(incorrectNames.get(i));
         }
         //
@@ -168,6 +150,7 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(getApplicationContext(), "Неправильный ответ", Toast.LENGTH_SHORT).show();
         }
         count++;
+        Glide.with(this).load(imgWithHttp.get(count)).into(imageViewCelebrity);
         updateButtons();
     }
     public void onClickMakeGuess2(View view) {
@@ -178,6 +161,7 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(getApplicationContext(), "Неправильный ответ", Toast.LENGTH_SHORT).show();
         }
         count++;
+        Glide.with(this).load(imgWithHttp.get(count)).into(imageViewCelebrity);
         updateButtons();
     }
     public void onClickMakeGuess3(View view) {
@@ -188,6 +172,7 @@ public class MainActivity extends AppCompatActivity {
                 Toast.makeText(getApplicationContext(), "Неправильный ответ", Toast.LENGTH_SHORT).show();
         }
         count++;
+        Glide.with(this).load(imgWithHttp.get(count)).into(imageViewCelebrity);
         updateButtons();
     }
     public void onClickMakeGuess4(View view) {
@@ -198,6 +183,7 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(getApplicationContext(), "Неправильный ответ", Toast.LENGTH_SHORT).show();
         }
         count++;
+        Glide.with(this).load(imgWithHttp.get(count)).into(imageViewCelebrity);
         updateButtons();
     }
 }

@@ -43,7 +43,7 @@ public class CelebrityImg {
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
-            Pattern pattern = Pattern.compile("<img src=\"(.*?)\" class=\"model-card__card-img-top \"");
+            Pattern pattern = Pattern.compile("<img src=\"(.*?)\" class=\"model-card__card-img-top ");
             Matcher matcher = pattern.matcher(result);
             while (matcher.find()) {
                 arrayOfImg.add(matcher.group(1));
