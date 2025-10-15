@@ -3,6 +3,9 @@ package com.example.workwithinternet;
 import static com.example.workwithinternet.CelebrityImg.getImgLink;
 import static com.example.workwithinternet.CelebrityRepo.getNames;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.os.AsyncTask;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -16,6 +19,11 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import com.example.workwithinternet.CelebrityRepo;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -77,6 +85,46 @@ public class MainActivity extends AppCompatActivity {
 
 
     }
+
+
+        public void updateImageCelebrity(){
+        DownloadImageTask task = new DownloadImageTask();
+        Bitmap bitmap = null;
+        task.execute(url);
+        
+        }
+
+
+
+    //Метод для получения картинки по ссылке
+    private static class DownloadImageTask extends AsyncTask<String, Void, Bitmap> {
+        @Override
+        protected Bitmap doInBackground(String... strings) {
+            URL url = null;
+            HttpURLConnection urlConnection = null;
+            StringBuilder result = new StringBuilder();
+            try {
+                url = new URL(strings[0]);
+                try {
+                    urlConnection = (HttpURLConnection) url.openConnection();
+                    InputStream inputStream = urlConnection.getInputStream();
+                    Bitmap bitmap = BitmapFactory.decodeStream(inputStream);
+                    return bitmap;
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            } catch (MalformedURLException e) {
+                throw new RuntimeException(e);
+            } finally {
+                if(urlConnection != null){
+                    urlConnection.disconnect();
+                }
+            }
+        }
+    }
+
+
+
 
     //Главный метод для получения имён и заполнения листа
     public ArrayList<String> buttonGetNames(){
