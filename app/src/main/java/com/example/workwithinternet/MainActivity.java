@@ -78,24 +78,41 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
-
+    //Главный метод для получения имён и заполнения листа
     public ArrayList<String> buttonGetNames(){
         correctName = names.get(count);
-        ArrayList<String> incorrectNames = new ArrayList<>(names);
+        ArrayList<String> incorrectNames = new ArrayList<>(namesCopy);
         incorrectNames.remove(correctName);
+        Collections.shuffle(incorrectNames);
         ArrayList<String> resultNames = new ArrayList<>();
         resultNames.add(correctName);
         for(int i = 0; i < 3; i ++){
             resultNames.add(incorrectNames.get(i));
         }
         //
-
+        Collections.shuffle(resultNames);
 
         return resultNames;
     }
 
+
+    //Обновление имён при нажатии на кнопку для перехода к следующему вопросу о знаменитости
+    public void updateButtons(){
+        namesToButtons = buttonGetNames();
+
+        guessCelebrity1.setText(namesToButtons.get(0));
+        guessCelebrity2.setText(namesToButtons.get(1));
+        guessCelebrity3.setText(namesToButtons.get(2));
+        guessCelebrity4.setText(namesToButtons.get(3));
+
+    }
+
+
+
+
+    // Обработка ответов при нажатии на кнопку
+
     public void onClickMakeGuess1(View view) {
-        buttonGetNames();
         if(guessCelebrity1.getText().equals(correctName)){
             Toast.makeText(getApplicationContext(), "Правильный ответ", Toast.LENGTH_SHORT).show();
         }
@@ -103,9 +120,9 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(getApplicationContext(), "Неправильный ответ", Toast.LENGTH_SHORT).show();
         }
         count++;
+        updateButtons();
     }
     public void onClickMakeGuess2(View view) {
-        buttonGetNames();
         if( guessCelebrity2.getText().equals(correctName)    ){
             Toast.makeText(getApplicationContext(), "Правильный ответ", Toast.LENGTH_SHORT).show();
         }
@@ -113,19 +130,19 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(getApplicationContext(), "Неправильный ответ", Toast.LENGTH_SHORT).show();
         }
         count++;
+        updateButtons();
     }
     public void onClickMakeGuess3(View view) {
-        buttonGetNames();
             if ( guessCelebrity3.getText().equals(correctName)    ){
             Toast.makeText(getApplicationContext(), "Правильный ответ", Toast.LENGTH_SHORT).show();
         }
-        else{
-            Toast.makeText(getApplicationContext(), "Неправильный ответ", Toast.LENGTH_SHORT).show();
+        else {
+                Toast.makeText(getApplicationContext(), "Неправильный ответ", Toast.LENGTH_SHORT).show();
         }
         count++;
+        updateButtons();
     }
     public void onClickMakeGuess4(View view) {
-        buttonGetNames();
         if( guessCelebrity4.getText().equals(correctName)    ){
             Toast.makeText(getApplicationContext(), "Правильный ответ", Toast.LENGTH_SHORT).show();
         }
@@ -133,5 +150,6 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(getApplicationContext(), "Неправильный ответ", Toast.LENGTH_SHORT).show();
         }
         count++;
+        updateButtons();
     }
 }
